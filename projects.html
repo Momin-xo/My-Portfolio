@@ -1,0 +1,76 @@
+diff --git a/projects.html b/projects.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..bdad5dd5c74c3297340faa7cd878cd03ec081236
+--- /dev/null
++++ b/projects.html
+@@ -0,0 +1,70 @@
++<!DOCTYPE html>
++<html lang="en">
++  <head>
++    <meta charset="utf-8" />
++    <meta name="viewport" content="width=device-width, initial-scale=1" />
++    <title>TODO: Projects | Momin Munna</title>
++    <meta name="description" content="TODO: Describe the projects page." />
++    <meta property="og:title" content="TODO: Projects Overview" />
++    <meta property="og:description" content="TODO: Update with a summary of the projects." />
++    <meta property="og:type" content="website" />
++    <meta property="og:image" content="assets/img/placeholders/project-placeholder.jpg" />
++    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
++    <link rel="stylesheet" href="assets/css/styles.css" />
++  </head>
++  <body>
++    <a class="skip-link" href="#main-content">Skip to main content</a>
++    <div class="starfield" aria-hidden="true"></div>
++    <header class="site-header" role="banner">
++      <div class="container">
++        <a class="brand" href="index.html">Momin Munna</a>
++        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
++          <span class="sr-only">Toggle navigation</span>
++          <span class="menu-icon"></span>
++        </button>
++        <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
++          <ul>
++            <li><a href="index.html">Home</a></li>
++            <li><a href="projects.html">Projects</a></li>
++            <li><a href="qualifications.html">Qualifications</a></li>
++            <li><a href="contact.html">Contact</a></li>
++          </ul>
++        </nav>
++      </div>
++    </header>
++
++    <main id="main-content" class="site-main" tabindex="-1">
++      <section class="section container" aria-labelledby="section-projects">
++        <div class="section__header">
++          <h1 id="section-projects">Projects</h1>
++          <p>
++            A growing collection of coursework assignments and personal experiments showing how I practise HTML, CSS, and
++            Python.
++          </p>
++          <p class="section__note">Projects load automatically from a JSON file, so adding new work later is simple.</p>
++        </div>
++        <div class="projects-grid" data-projects-grid>
++          <p class="loading-message" role="status">Loading projects…</p>
++        </div>
++      </section>
++    </main>
++
++    <footer class="site-footer" role="contentinfo">
++      <div class="container">
++        <p>© <span id="year"></span> Momin Munna</p>
++        <ul class="footer-links">
++          <li><a href="https://github.com/TODO" target="_blank" rel="noreferrer">GitHub</a></li>
++          <li><a href="https://www.linkedin.com/in/TODO" target="_blank" rel="noreferrer">LinkedIn</a></li>
++          <li><a href="mailto:TODO@example.com">Email</a></li>
++        </ul>
++        <p class="footer-note">Your details are used only to respond to your message.</p>
++      </div>
++    </footer>
++
++    <button class="back-to-top" type="button" aria-label="Back to top">
++      <span aria-hidden="true">↑</span>
++    </button>
++
++    <script defer src="assets/js/main.js"></script>
++  </body>
++</html>
