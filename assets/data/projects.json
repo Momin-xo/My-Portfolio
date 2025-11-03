@@ -1,0 +1,32 @@
+diff --git a/assets/data/projects.json b/assets/data/projects.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..668062c2c110e369b8cc9a6ccba00c96bfef5234
+--- /dev/null
++++ b/assets/data/projects.json
+@@ -0,0 +1,26 @@
++[
++  {
++    "title": "TODO: Python Mini Script",
++    "description": "A small Python script that does ... (TODO: describe what it automates).",
++    "tech": ["Python"],
++    "repo": "https://github.com/TODO/repo",
++    "live": "",
++    "image": "assets/img/placeholders/project-placeholder.jpg"
++  },
++  {
++    "title": "TODO: HTML Page",
++    "description": "A simple static webpage built with basic HTML and CSS. <!-- TODO: Describe the topic. -->",
++    "tech": ["HTML", "CSS"],
++    "repo": "",
++    "live": "https://TODO.github.io/TODO",
++    "image": "assets/img/placeholders/project-placeholder.jpg"
++  },
++  {
++    "title": "TODO: Coursework Project",
++    "description": "A college assignment demonstrating ... (TODO: Add details about the brief).",
++    "tech": ["HTML", "Python"],
++    "repo": "",
++    "live": "",
++    "image": "assets/img/placeholders/project-placeholder.jpg"
++  }
++]

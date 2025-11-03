@@ -1,0 +1,672 @@
+diff --git a/assets/css/styles.css b/assets/css/styles.css
+new file mode 100644
+index 0000000000000000000000000000000000000000..bde4250fd9adbb325219607aff044ad40dabbe08
+--- /dev/null
++++ b/assets/css/styles.css
+@@ -0,0 +1,666 @@
++/*
++  Minimal Galaxy Portfolio Styles
++  The CSS is intentionally well-commented so Momin can understand and customise it.
++*/
++
++:root {
++  --bg: #0b0f1a;
++  --panel: #11182b;
++  --text: #e6ebff;
++  --muted: #a9b1d6;
++  --primary: #7aa2f7;
++  --accent: #89dceb;
++  --focus: rgba(137, 220, 235, 0.6);
++  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
++  --shadow: 0 18px 45px rgba(10, 15, 35, 0.35);
++  --radius-lg: 20px;
++  --radius-sm: 12px;
++  --container: min(1100px, 92vw);
++}
++
++* {
++  box-sizing: border-box;
++}
++
++body {
++  margin: 0;
++  font-family: var(--font-body);
++  font-size: 1rem;
++  line-height: 1.6;
++  color: var(--text);
++  background: var(--bg);
++  min-height: 100vh;
++  position: relative;
++  overflow-x: hidden;
++}
++
++body::before,
++body::after {
++  content: '';
++  position: fixed;
++  inset: -40vh;
++  background: radial-gradient(circle at top left, rgba(122, 162, 247, 0.18), transparent 60%),
++    radial-gradient(circle at bottom right, rgba(137, 220, 235, 0.12), transparent 55%);
++  z-index: -3;
++}
++
++body::after {
++  filter: blur(120px);
++  opacity: 0.75;
++}
++
++.starfield {
++  position: fixed;
++  inset: 0;
++  z-index: -2;
++  pointer-events: none;
++  overflow: hidden;
++}
++
++.starfield::before,
++.starfield::after {
++  content: '';
++  position: absolute;
++  inset: -20%;
++  background-repeat: repeat;
++  background-size: 600px 600px;
++  opacity: 0.4;
++  animation: drift 120s linear infinite;
++}
++
++.starfield::before {
++  background-image: radial-gradient(2px 2px at 30px 40px, rgba(137, 220, 235, 0.6), transparent),
++    radial-gradient(1px 1px at 120px 220px, rgba(122, 162, 247, 0.75), transparent),
++    radial-gradient(1px 1px at 340px 140px, rgba(255, 255, 255, 0.4), transparent);
++}
++
++.starfield::after {
++  background-image: radial-gradient(1px 1px at 200px 300px, rgba(255, 255, 255, 0.35), transparent),
++    radial-gradient(2px 2px at 420px 420px, rgba(137, 220, 235, 0.25), transparent),
++    radial-gradient(1px 1px at 520px 120px, rgba(122, 162, 247, 0.5), transparent);
++  animation-duration: 90s;
++}
++
++@keyframes drift {
++  from {
++    transform: translate3d(0, 0, 0);
++  }
++  to {
++    transform: translate3d(-120px, -120px, 0);
++  }
++}
++
++.container {
++  width: var(--container);
++  margin: 0 auto;
++}
++
++.skip-link {
++  position: absolute;
++  top: -40px;
++  left: 50%;
++  transform: translateX(-50%);
++  background: var(--accent);
++  color: #0b0f1a;
++  padding: 0.75rem 1rem;
++  border-radius: var(--radius-sm);
++  text-decoration: none;
++  transition: top 0.3s ease;
++  z-index: 20;
++}
++
++.skip-link:focus {
++  top: 1rem;
++}
++
++.site-header {
++  position: sticky;
++  top: 0;
++  z-index: 10;
++  backdrop-filter: blur(12px);
++  background-color: rgba(11, 15, 26, 0.85);
++  border-bottom: 1px solid rgba(122, 162, 247, 0.08);
++}
++
++.site-header .container {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  padding: 0.9rem 0;
++}
++
++.brand {
++  font-weight: 700;
++  font-size: 1.2rem;
++  letter-spacing: 0.06em;
++  color: var(--text);
++  text-decoration: none;
++}
++
++.menu-toggle {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  width: 44px;
++  height: 44px;
++  border-radius: 999px;
++  border: 1px solid rgba(122, 162, 247, 0.4);
++  background: rgba(17, 24, 43, 0.8);
++  color: var(--text);
++  cursor: pointer;
++  transition: transform 0.3s ease;
++}
++
++.menu-toggle:focus-visible,
++.button:focus-visible,
++.button--secondary:focus-visible,
++.mailto-button:focus-visible,
++.back-to-top:focus-visible {
++  outline: 3px solid var(--focus);
++  outline-offset: 3px;
++}
++
++.menu-toggle[aria-expanded='true'] {
++  transform: rotate(90deg);
++}
++
++.menu-icon,
++.menu-icon::before,
++.menu-icon::after {
++  display: block;
++  width: 18px;
++  height: 2px;
++  background-color: var(--text);
++  position: relative;
++  border-radius: 999px;
++  transition: transform 0.3s ease, opacity 0.3s ease;
++}
++
++.menu-icon::before,
++.menu-icon::after {
++  content: '';
++  position: absolute;
++  left: 0;
++}
++
++.menu-icon::before {
++  top: -6px;
++}
++
++.menu-icon::after {
++  top: 6px;
++}
++
++.menu-toggle[aria-expanded='true'] .menu-icon {
++  background-color: transparent;
++}
++
++.menu-toggle[aria-expanded='true'] .menu-icon::before {
++  transform: translateY(6px) rotate(45deg);
++}
++
++.menu-toggle[aria-expanded='true'] .menu-icon::after {
++  transform: translateY(-6px) rotate(-45deg);
++}
++
++.site-nav {
++  position: fixed;
++  inset: 0 0 auto auto;
++  width: min(260px, 70vw);
++  padding: 5.5rem 2rem 2rem;
++  background: rgba(12, 16, 30, 0.95);
++  backdrop-filter: blur(12px);
++  transform: translateX(110%);
++  transition: transform 0.35s ease;
++}
++
++.site-nav ul {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: flex;
++  flex-direction: column;
++  gap: 1rem;
++}
++
++.site-nav a {
++  color: var(--text);
++  text-decoration: none;
++  font-weight: 500;
++  letter-spacing: 0.05em;
++  padding: 0.6rem 0.75rem;
++  border-radius: var(--radius-sm);
++  transition: background 0.3s ease, transform 0.3s ease;
++}
++
++.site-nav a:hover,
++.site-nav a:focus {
++  background-color: rgba(122, 162, 247, 0.18);
++  transform: translateX(4px);
++}
++
++.site-nav a.active {
++  background: rgba(137, 220, 235, 0.2);
++  color: var(--accent);
++}
++
++body.nav-open .site-nav {
++  transform: translateX(0);
++}
++
++.site-main {
++  padding: 5rem 0 4rem;
++}
++
++.hero {
++  display: grid;
++  gap: 2.5rem;
++  align-items: start;
++}
++
++.hero__eyebrow {
++  font-size: 0.9rem;
++  letter-spacing: 0.4em;
++  text-transform: uppercase;
++  color: var(--accent);
++}
++
++.hero__title {
++  font-size: clamp(2.2rem, 5vw, 3.6rem);
++  margin: 0.25rem 0;
++}
++
++.hero__subtitle {
++  margin: 0.5rem 0 1.2rem;
++  font-size: 1.15rem;
++  color: var(--muted);
++}
++
++.hero__description {
++  max-width: 520px;
++  color: var(--text);
++  margin-bottom: 1.8rem;
++}
++
++.hero__cta {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 1rem;
++}
++
++.hero__aside {
++  max-width: 420px;
++}
++
++.info-card {
++  background: rgba(17, 24, 43, 0.88);
++  border-radius: var(--radius-lg);
++  padding: 1.8rem;
++  box-shadow: var(--shadow);
++  border: 1px solid rgba(122, 162, 247, 0.2);
++}
++
++.info-card__title {
++  margin-top: 0;
++}
++
++.info-list {
++  list-style: none;
++  margin: 1rem 0 0;
++  padding: 0;
++  display: grid;
++  gap: 0.75rem;
++}
++
++.highlight {
++  color: var(--accent);
++  font-weight: 600;
++}
++
++.section {
++  margin-top: 4.5rem;
++}
++
++.section__header {
++  max-width: 600px;
++  margin-bottom: 2rem;
++}
++
++.section__header > h1,
++.section__header > h2 {
++  margin-bottom: 0.35rem;
++}
++
++.section__note {
++  color: var(--muted);
++  font-size: 0.95rem;
++}
++
++.learning-grid {
++  display: grid;
++  gap: 1.5rem;
++}
++
++.learning-card {
++  background: rgba(17, 24, 43, 0.85);
++  padding: 1.6rem;
++  border-radius: var(--radius-sm);
++  border: 1px solid rgba(137, 220, 235, 0.18);
++  box-shadow: 0 12px 30px rgba(10, 15, 35, 0.25);
++}
++
++.projects-grid {
++  display: grid;
++  gap: 1.5rem;
++}
++
++.project-card {
++  background: rgba(17, 24, 43, 0.9);
++  border-radius: var(--radius-sm);
++  border: 1px solid rgba(122, 162, 247, 0.18);
++  overflow: hidden;
++  display: flex;
++  flex-direction: column;
++  box-shadow: 0 18px 40px rgba(10, 15, 35, 0.3);
++  transition: transform 0.3s ease, box-shadow 0.3s ease;
++}
++
++.project-card:hover,
++.project-card:focus-within {
++  transform: translateY(-6px) scale(1.02);
++  box-shadow: 0 20px 55px rgba(10, 15, 35, 0.45);
++}
++
++.project-card img {
++  width: 100%;
++  height: 180px;
++  object-fit: cover;
++}
++
++.project-card__body {
++  padding: 1.5rem;
++  display: flex;
++  flex-direction: column;
++  gap: 0.75rem;
++}
++
++.project-card__title {
++  margin: 0;
++  font-size: 1.2rem;
++}
++
++.project-card__tech {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.5rem;
++  padding: 0;
++  margin: 0;
++  list-style: none;
++}
++
++.project-card__tech li {
++  background: rgba(137, 220, 235, 0.15);
++  padding: 0.35rem 0.65rem;
++  border-radius: 999px;
++  font-size: 0.8rem;
++}
++
++.project-card__links {
++  display: flex;
++  gap: 0.75rem;
++  flex-wrap: wrap;
++}
++
++.project-card__links a {
++  color: var(--accent);
++  text-decoration: none;
++  font-weight: 500;
++}
++
++.timeline {
++  position: relative;
++  margin: 2rem 0 3.5rem;
++  padding-left: 1.5rem;
++  border-left: 2px solid rgba(122, 162, 247, 0.25);
++}
++
++.timeline__item {
++  position: relative;
++  margin-bottom: 2.5rem;
++}
++
++.timeline__marker {
++  position: absolute;
++  left: -0.95rem;
++  top: 0.35rem;
++  width: 16px;
++  height: 16px;
++  border-radius: 999px;
++  background: var(--accent);
++  box-shadow: 0 0 0 6px rgba(137, 220, 235, 0.15);
++}
++
++.timeline__meta {
++  color: var(--muted);
++  font-size: 0.95rem;
++}
++
++.skills__badges {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.75rem;
++}
++
++.badge {
++  background: rgba(137, 220, 235, 0.18);
++  padding: 0.45rem 0.9rem;
++  border-radius: 999px;
++  font-size: 0.85rem;
++  color: var(--accent);
++}
++
++.contact-form {
++  display: grid;
++  gap: 1.25rem;
++  margin-bottom: 2rem;
++}
++
++.form-field label {
++  display: block;
++  margin-bottom: 0.5rem;
++}
++
++input,
++textarea {
++  width: 100%;
++  padding: 0.8rem 1rem;
++  border-radius: var(--radius-sm);
++  border: 1px solid rgba(137, 220, 235, 0.3);
++  background: rgba(12, 18, 34, 0.9);
++  color: var(--text);
++  transition: border 0.3s ease, box-shadow 0.3s ease;
++}
++
++input:focus,
++textarea:focus {
++  border-color: var(--accent);
++  box-shadow: 0 0 0 3px rgba(137, 220, 235, 0.18);
++  outline: none;
++}
++
++.form-error {
++  color: #fcb0b0;
++  font-size: 0.85rem;
++  margin: 0.5rem 0 0;
++  min-height: 1.2em;
++}
++
++.form-success {
++  margin-top: 1.5rem;
++  padding: 1rem 1.25rem;
++  border-radius: var(--radius-sm);
++  background: rgba(44, 181, 125, 0.12);
++  color: #b4f0d2;
++  border: 1px solid rgba(44, 181, 125, 0.35);
++}
++
++.contact-actions {
++  display: grid;
++  gap: 0.75rem;
++  margin-bottom: 1.5rem;
++}
++
++.contact-note,
++.privacy-note,
++.footer-note {
++  color: var(--muted);
++  font-size: 0.95rem;
++}
++
++.button,
++.mailto-button {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  gap: 0.5rem;
++  padding: 0.85rem 1.4rem;
++  border-radius: 999px;
++  border: none;
++  background: linear-gradient(120deg, var(--primary), var(--accent));
++  color: #05101f;
++  font-weight: 600;
++  cursor: pointer;
++  text-decoration: none;
++  transition: transform 0.3s ease, box-shadow 0.3s ease;
++}
++
++.button:hover,
++.mailto-button:hover,
++.button:focus-visible,
++.mailto-button:focus-visible {
++  transform: translateY(-2px) scale(1.02);
++  box-shadow: 0 18px 38px rgba(10, 15, 35, 0.4);
++}
++
++.button--secondary {
++  background: rgba(17, 24, 43, 0.9);
++  color: var(--accent);
++  border: 1px solid rgba(137, 220, 235, 0.35);
++}
++
++.button--secondary:hover,
++.button--secondary:focus-visible {
++  box-shadow: 0 18px 35px rgba(10, 15, 35, 0.35);
++}
++
++.site-footer {
++  padding: 3rem 0 2.5rem;
++  border-top: 1px solid rgba(122, 162, 247, 0.08);
++  background: rgba(11, 15, 26, 0.85);
++}
++
++.site-footer .container {
++  display: grid;
++  gap: 0.8rem;
++  justify-items: center;
++  text-align: center;
++}
++
++.footer-links {
++  list-style: none;
++  display: flex;
++  gap: 1.5rem;
++  padding: 0;
++  margin: 0;
++}
++
++.footer-links a {
++  color: var(--accent);
++  text-decoration: none;
++}
++
++.footer-links a:hover,
++.footer-links a:focus {
++  text-decoration: underline;
++}
++
++.back-to-top {
++  position: fixed;
++  right: 1.5rem;
++  bottom: 1.5rem;
++  width: 48px;
++  height: 48px;
++  border-radius: 999px;
++  border: none;
++  background: rgba(17, 24, 43, 0.85);
++  color: var(--accent);
++  box-shadow: 0 12px 35px rgba(5, 10, 25, 0.4);
++  cursor: pointer;
++  display: grid;
++  place-items: center;
++  transition: opacity 0.3s ease, transform 0.3s ease;
++}
++
++.back-to-top[hidden] {
++  opacity: 0;
++  pointer-events: none;
++  transform: translateY(10px);
++}
++
++.loading-message {
++  color: var(--muted);
++}
++
++.sr-only {
++  position: absolute;
++  width: 1px;
++  height: 1px;
++  padding: 0;
++  margin: -1px;
++  overflow: hidden;
++  clip: rect(0, 0, 0, 0);
++  white-space: nowrap;
++  border: 0;
++}
++
++@media (min-width: 680px) {
++  .site-nav {
++    position: static;
++    width: auto;
++    padding: 0;
++    transform: none;
++    background: transparent;
++    backdrop-filter: none;
++  }
++
++  .site-nav ul {
++    flex-direction: row;
++    gap: 1rem;
++  }
++
++  .site-nav a {
++    padding: 0.5rem 1rem;
++  }
++
++  .menu-toggle {
++    display: none;
++  }
++
++  .hero {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++
++  .projects-grid {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++}
++
++@media (min-width: 980px) {
++  .projects-grid {
++    grid-template-columns: repeat(3, minmax(0, 1fr));
++  }
++
++  .learning-grid {
++    grid-template-columns: repeat(3, minmax(0, 1fr));
++  }
++}
